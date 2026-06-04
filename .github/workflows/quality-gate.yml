@@ -1,0 +1,45 @@
+name: Quality Gate
+
+# Portão de Qualidade (Quality as Code)
+# Dispara automaticamente a cada Pull Request direcionado à branch main.
+on:
+  pull_request:
+    branches:
+      - main
+
+# Cancela execuções antigas do mesmo PR quando um novo push acontece.
+concurrency:
+  group: quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Quality Gate (Lint + Tests + Coverage)
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout do código
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Setup do ambiente Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # 2.1 Instalação de dependências
+      - name: Instalar dependências
+        run: npm ci
+
+      # 3. Execução da análise estática (Linter)
+      - name: Análise estática (ESLint)
+        run: npm run lint
+
+      # 4. Execução dos testes unitários + verificação de cobertura
+      #    O threshold mínimo está travado em jest.config.js (ver QUALITY.md).
+      #    Se o lint falhar OU a cobertura ficar abaixo do limite, o job
+      #    retorna exit code != 0 e o merge é bloqueado.
+      - name: Testes unitários e cobertura (Jest)
+        run: npm test
