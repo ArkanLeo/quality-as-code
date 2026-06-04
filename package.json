@@ -1,0 +1,24 @@
+{
+  "name": "quality-as-code",
+  "version": "1.0.0",
+  "description": "Projeto Integrador - Quality as Code: esteira de CI/CD com portão de qualidade.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+  },
+  "keywords": [
+    "quality",
+    "ci-cd",
+    "eslint",
+    "jest"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "eslint": "^9.13.0",
+    "globals": "^15.11.0",
+    "jest": "^29.7.0"
+  }
+}
